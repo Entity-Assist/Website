@@ -18,7 +18,7 @@
         <ignore.moditect>true</ignore.moditect>
         <flatten.pom>false</flatten.pom>
         <jwebmp.version>2.0.3-SNAPSHOT</jwebmp.version>
-        <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>
+        <guiced.version>2.7.0-SNAPSHOT</guiced.version>
 
         <maven.compiler.release>25</maven.compiler.release>
         <maven.asm.version>9.11.1</maven.asm.version>
@@ -85,7 +85,7 @@
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -93,7 +93,7 @@
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>standalone-bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -211,12 +211,12 @@
                     <dependency>
                         <groupId>guiced.net</groupId>
                         <artifactId>inject</artifactId>
-                        <version>${guicedee.version}</version>
+                        <version>${guiced.version}</version>
                     </dependency>
                     <dependency>
                         <groupId>guiced.net</groupId>
                         <artifactId>client</artifactId>
-                        <version>${guicedee.version}</version>
+                        <version>${guiced.version}</version>
                     </dependency>
                 </dependencies>
             </plugin>

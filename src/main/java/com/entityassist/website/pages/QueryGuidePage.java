@@ -13,7 +13,7 @@ public class QueryGuidePage extends WebsitePage<QueryGuidePage> {
         var model = section("metamodel", "Generate the JPA metamodel", "JPAModelGen generates Customers_ from Customers and Orders_ from Orders. Renaming a mapped field then makes stale attribute references fail compilation. With Hibernate 7, configure org.hibernate.orm:hibernate-processor and org.hibernate.processor.HibernateProcessor; do not hand-maintain the generated classes.");
         model.add(code("xml", """
                 <!-- Add to the compiler plugin of your entity module.
-                     maven.hibernate.version is supplied by the GuicedEE parent;
+                     maven.hibernate.version is supplied by the Guiced parent;
                      otherwise define it to match your Hibernate ORM version. -->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>

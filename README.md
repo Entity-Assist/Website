@@ -1,6 +1,6 @@
 # Entity Assist website
 
-Customer-facing product site and query documentation, authored in Java/JWebMP and generated as an Angular 21 SPA. It follows the GuicedEE, JWebMP and Activity Master site structure: WebAwesome product navigation, desktop menu, mobile drawer, theme preference, Maven/Gradle preference and route-specific documentation asides.
+Customer-facing product site and query documentation, authored in Java/JWebMP and generated as an Angular 21 SPA. It follows the Guiced, JWebMP and Activity Master site structure: WebAwesome product navigation, desktop menu, mobile drawer, theme preference, Maven/Gradle preference and route-specific documentation asides.
 
 ## Content and source ownership
 
@@ -20,7 +20,7 @@ The library source currently declares `com.entityassist:entity-assist-reactive:2
 
 ## Build and preview
 
-The website imports `guiced.net:bom:2.7.0-SNAPSHOT`. Make the GuicedEE, JWebMP, and Entity Assist snapshots available locally or through their snapshot repositories before building.
+The website imports `guiced.net:bom:2.7.0-SNAPSHOT`. Make the Guiced, JWebMP, and Entity Assist snapshots available locally or through their snapshot repositories before building.
 
 Prerequisites: JDK 25 toolchain, Maven 4 with the workspace's GuicedEE/JWebMP artifacts available, Node/npm compatible with Angular 21, and Docker. WebAwesome uses the reference sites' shared kit. Product/navigation SVGs are bundled locally. The kit may still request its own fallback menu icon from Font Awesome; the local preview observed a 403 for that unused fallback. Browser checks report external asset failures separately from application errors.
 

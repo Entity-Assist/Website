@@ -22,7 +22,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> {
                 "Entity-specific builders", "Self-referencing Java generics connect each entity to its concrete query builder and fluent return types.",
                 "Hierarchies and CTEs", "Compose common table expressions with Hibernate 7. Traverse an adjacency-list hierarchy with withRecursiveHierarchy, or define a recursive member for a mapped link table.",
                 "Validation and lifecycle", "Validate entities with Jakarta Bean Validation and use the ActiveFlag lifecycle model where your domain needs status ranges."));
-        section("fit", "Is Entity Assist a fit for your project?", "It is designed for Java 25+ applications using GuicedEE, Hibernate Reactive and Mutiny. PostgreSQL is the default driver in this module. Review the persistence configuration and test your database requirements before adopting it.")
+        section("fit", "Is Entity Assist a fit for your project?", "It is designed for Java 25+ applications using Guiced, Hibernate Reactive and Mutiny. PostgreSQL is the default driver in this module. Review the persistence configuration and test your database requirements before adopting it.")
                 .add(buildCta("Follow the integration guide", "/getting-started", Variant.Brand, Appearance.Filled));
     }
 }

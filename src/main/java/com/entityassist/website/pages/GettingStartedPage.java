@@ -8,9 +8,9 @@ import com.jwebmp.core.base.angular.components.NgIf;
 @NgRoutable(path = "getting-started")
 public class GettingStartedPage extends WebsitePage<GettingStartedPage> {
     public GettingStartedPage() {
-        intro("GETTING STARTED", "Your first entity and reactive query", "Add Entity Assist to a GuicedEE persistence application, map a small domain object and run a query inside a managed session.");
-        section("prerequisites", "1. Prepare your application", "Use Java 25+, Maven 4 and a configured GuicedEE persistence module with a Hibernate Reactive Mutiny.SessionFactory. The library includes the PostgreSQL reactive driver. Your database schema and credentials belong in your application's persistence configuration.")
-                .add(external("GuicedEE persistence setup", "https://guicedee.com/#/modules"));
+        intro("GETTING STARTED", "Your first entity and reactive query", "Add Entity Assist to a Guiced persistence application, map a small domain object and run a query inside a managed session.");
+        section("prerequisites", "1. Prepare your application", "Use Java 25+, Maven 4 and a configured Guiced persistence module with a Hibernate Reactive Mutiny.SessionFactory. The library includes the PostgreSQL reactive driver. Your database schema and credentials belong in your application's persistence configuration.")
+                .add(external("Guiced persistence setup", "https://guicedee.com/#/modules"));
         var dependency = section("dependency", "2. Add the dependency", "This example uses the version in the local EntityAssist/pom.xml: 2.0.1-SNAPSHOT. Install that source locally first, or replace the version with a published release verified on Maven Central. The website version is independent.");
         dependency.add(code("shell", "mvn -f EntityAssist/pom.xml -DskipTests install"));
         var maven = new NgIf("!app.useGradle()");
@@ -31,10 +31,10 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> {
                     implementation("com.entityassist:entity-assist-reactive:2.0.1-SNAPSHOT")
                 }
                 """)); dependency.add(gradle);
-        dependency.add(bodyText("Use the Maven / Gradle switch in the header to change this example. For a published release, prefer mavenCentral without mavenLocal. Keep the GuicedEE BOM aligned with your application; the current source parent uses 2.2.2.", "s"));
+        dependency.add(bodyText("Use the Maven / Gradle switch in the header to change this example. For a published release, prefer mavenCentral without mavenLocal. Keep the Guiced BOM aligned with your application; the current source parent uses 2.2.2.", "s"));
         section("entity", "3. Define an entity and generate its metamodel", "Each entity declares its builder type. Configure Hibernate's annotation processor to generate Customers_, then reference Customers_.name and Customers_.active directly in your queries. The Query guide includes the Maven processor configuration.")
                 .add(code("java", exampleSource("Customers.java")));
-        section("session", "4. Query inside the session", "Inject the session factory for your configured database. Include the entity in your persistence unit and make its package available to Hibernate and GuicedEE scanning.")
+        section("session", "4. Query inside the session", "Inject the session factory for your configured database. Include the entity in your persistence unit and make its package available to Hibernate and Guiced scanning.")
                 .add(code("java", """
                 package example;
 

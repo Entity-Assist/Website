@@ -85,7 +85,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         cluster.addClass("wa-align-items-stretch");
         cluster.addClass("wa-gap-0");
 
-        // GuicedEE
+        // Guiced
         WaButton<?> guicedeeBtn = new WaButton<>();
         guicedeeBtn.setAppearance(Appearance.Plain);
         guicedeeBtn.setVariant(Variant.Brand);
@@ -99,14 +99,14 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         guicedeeLogo.addClass("fa-guicedee-logo");
         guicedeeLogo.addClass("logo-icon");
         guicedeeLogo.addClass("logo-guicedee");
-        guicedeeLogo.addAttribute("label", "GuicedEE");
+        guicedeeLogo.addAttribute("label", "Guiced");
         guicedeeBtn.add(guicedeeLogo);
-        guicedeeBtn.setText("GuicedEE");
+        guicedeeBtn.setText("Guiced");
         guicedeeBtn.setRenderTextBeforeChildren(false);
         cluster.add(guicedeeBtn);
         WaTooltip<?> guicedeeTip = new WaTooltip<>();
         guicedeeTip.setForId("product-guicedee");
-        guicedeeTip.setText("GuicedEE");
+        guicedeeTip.setText("Guiced");
         cluster.add(guicedeeTip);
 
         // JWebMP
@@ -483,7 +483,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         page.getMain().setID("main-content");
         page.getMain().add(new RouterOutlet<>());
         var footer = new DivSimple<>();
-        footer.setText("Entity Assist &middot; Open source under Apache 2.0 &middot; Part of the GuicedEE ecosystem");
+        footer.setText("Entity Assist &middot; Open source under Apache 2.0 &middot; Part of the Guiced ecosystem");
         footer.addClass("site-footer");
         page.getFooter().add(footer);
         page.getAside().add(new RouterOutlet<>("aside"));

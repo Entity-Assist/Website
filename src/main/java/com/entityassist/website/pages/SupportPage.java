@@ -16,7 +16,7 @@ public class SupportPage extends WebsitePage<SupportPage> {
         links.add(external("Maven Central", "https://central.sonatype.com/artifact/com.entityassist/entity-assist-reactive"));
         links.add(external("Apache 2.0 license", "https://github.com/Entity-Assist/EntityAssistReactive/blob/master/LICENSE"));
         source.add(links);
-        section("help", "Report an issue", "Include your Entity Assist and GuicedEE versions, Java version, database, entity mappings, minimal query and relevant error. Remove credentials and customer data from the example.")
+        section("help", "Report an issue", "Include your Entity Assist and Guiced versions, Java version, database, entity mappings, minimal query and relevant error. Remove credentials and customer data from the example.")
                 .add(external("Open the issue tracker", "https://github.com/Entity-Assist/EntityAssistReactive/issues"));
         section("contribute", "Help improve the toolkit", "Documentation fixes, focused bug reports and reproducible test cases help other teams adopt the library. Review existing issues before starting a contribution.")
                 .add(external("Support the maintainer", "https://www.patreon.com/GedMarc"));

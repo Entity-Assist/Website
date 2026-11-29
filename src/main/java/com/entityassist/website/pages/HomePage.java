@@ -17,7 +17,7 @@ public class HomePage extends WebsitePage<HomePage> {
         actions.add(buildCta("Explore the query guide", "/query-guide", Variant.Brand, Appearance.Outlined));
         getMain().add(actions);
         var value = section("why-entity-assist", "Less persistence plumbing. More domain logic.",
-                "A Java library for teams building APIs, business applications and data services on the GuicedEE stack.");
+                "A Java library for teams building APIs, business applications and data services on the Guiced stack.");
         value.add(cards("Queries that read like intent", "Compose filters, relationships, ordering and pagination in a reusable builder tied to your entity.",
                 "Reactive from end to end", "Return Mutiny Uni results through your service pipeline, with explicit sessions and transaction boundaries.",
                 "Built for your existing model", "Use Jakarta Persistence mappings, Hibernate criteria and Java types. Keep access to the underlying persistence stack."));
@@ -34,9 +34,9 @@ public class HomePage extends WebsitePage<HomePage> {
                 });
                 """));
         example.add(bodyText("Customers is your mapped entity. The getting-started guide shows its complete definition and required imports.", "s"));
-        var ecosystem = section("ecosystem", "One connected Java ecosystem", "Use Entity Assist for persistence, GuicedEE for services, JWebMP for the interface, and Activity Master for enterprise domain models.");
+        var ecosystem = section("ecosystem", "One connected Java ecosystem", "Use Entity Assist for persistence, Guiced for services, JWebMP for the interface, and Activity Master for enterprise domain models.");
         var links = new WaCluster<>(); links.setGap(PageSize.Small);
-        links.add(external("GuicedEE", "https://guicedee.com"));
+        links.add(external("Guiced", "https://guicedee.com"));
         links.add(external("JWebMP", "https://jwebmp.com"));
         links.add(external("Activity Master", "https://activity-master.com"));
         ecosystem.add(links);

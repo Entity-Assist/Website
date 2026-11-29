@@ -20,16 +20,21 @@ import com.jwebmp.webawesome.components.WebAwesomePageConfigurator;
 @NgStyleSheet(value = "public/features.css", name = "EntityAssistFeatures", sortOrder = 203)
 @NgStyleSheet(value = "public/code.css", name = "EntityAssistCode", sortOrder = 204)
 @NgComponentReference(MarkdownClipboardButton.class)
-@NgBootImportProvider(value = "provideMarkdown({ mermaidOptions: { provide: MERMAID_OPTIONS, useValue: { startOnLoad: false } }, clipboardOptions: { provide: CLIPBOARD_OPTIONS, useValue: { buttonComponent: MarkdownClipboardButton } } })", overrides = true)
+@NgBootImportProvider(
+        value =
+                "provideMarkdown({ mermaidOptions: { provide: MERMAID_OPTIONS, useValue: { startOnLoad: false } }, clipboardOptions: { provide: CLIPBOARD_OPTIONS, useValue: { buttonComponent: MarkdownClipboardButton } } })",
+        overrides = true)
 @NgBootImportReference(value = "provideMarkdown", reference = "ngx-markdown")
 @NgBootImportReference(value = "MERMAID_OPTIONS", reference = "ngx-markdown")
 @NgBootImportReference(value = "CLIPBOARD_OPTIONS", reference = "ngx-markdown")
-@NgBootImportReference(value = "MarkdownClipboardButton", reference = "./com/entityassist/website/MarkdownClipboardButton/MarkdownClipboardButton")
-public class WebsitePageConfigurator implements IPageConfigurator<WebsitePageConfigurator>, TypescriptIndexPageConfigurator<WebsitePageConfigurator>
-{
+@NgBootImportReference(
+        value = "MarkdownClipboardButton",
+        reference = "./com/entityassist/website/MarkdownClipboardButton/MarkdownClipboardButton")
+public class WebsitePageConfigurator
+        implements IPageConfigurator<WebsitePageConfigurator>,
+                TypescriptIndexPageConfigurator<WebsitePageConfigurator> {
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         page.addCssReference(new CSSReference("EntityAssistBase", 1.0, "/base.css"));
         page.addCssReference(new CSSReference("EntityAssistLayout", 1.0, "/layout.css"));
         page.addCssReference(new CSSReference("EntityAssistComponents", 1.0, "/components.css"));
@@ -43,7 +48,9 @@ public class WebsitePageConfigurator implements IPageConfigurator<WebsitePageCon
         WebAwesomePageConfigurator.setBasePath("https://ka-p.webawesome.com/kit/6ea54e8336d3409b/webawesome@3.13.0/");
         FontAwesome5ProPageConfigurator.setKitCode("");
         Page<?> p = (Page<?>) page;
-        p.getOptions().setDescription("Entity Assist is a fluent reactive persistence toolkit for Java. Explore entity mapping, queries, transactions and integration with Guiced and Hibernate Reactive.");
+        p.getOptions()
+                .setDescription(
+                        "Entity Assist is a fluent reactive persistence toolkit for Java. Explore entity mapping, queries, transactions and integration with Guiced and Hibernate Reactive.");
         p.getOptions().setFavIcon("/entityassist-logo.svg");
         p.getOptions().setIcon("/entityassist-logo.svg", "any");
         return page;
@@ -56,14 +63,12 @@ public class WebsitePageConfigurator implements IPageConfigurator<WebsitePageCon
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return true;
     }
 
     @Override
-    public Integer sortOrder()
-    {
+    public Integer sortOrder() {
         return 200;
     }
 }

@@ -16,7 +16,10 @@ open module com.entityassist.website {
     requires static lombok;
     requires com.jwebmp.plugins.fontawesome5pro;
 
-    provides IPageConfigurator with WebsitePageConfigurator;
-    provides TypescriptIndexPageConfigurator with WebsitePageConfigurator;
-    provides NGApplication with WebsiteApplication;
+    provides IPageConfigurator with
+            WebsitePageConfigurator;
+    provides TypescriptIndexPageConfigurator with
+            WebsitePageConfigurator;
+    provides NGApplication with
+            WebsiteApplication;
 }

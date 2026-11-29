@@ -44,7 +44,11 @@ import java.util.List;
 @NgBootImportReference(value = "LOCALE_ID", reference = "@angular/core")
 @NgBootImportReference(value = "registerLocaleData", reference = "@angular/common")
 @NgBootImportReference(value = "localeEnZa", reference = "@angular/common/locales/en-ZA", direct = true)
-@NgImportReference(value = "localeEnZa", reference = "@angular/common/locales/en-ZA", direct = true, wrapValueInBraces = false)
+@NgImportReference(
+        value = "localeEnZa",
+        reference = "@angular/common/locales/en-ZA",
+        direct = true,
+        wrapValueInBraces = false)
 @NgImportReference(value = "LOCALE_ID", reference = "@angular/core")
 @NgImportReference(value = "registerLocaleData", reference = "@angular/common")
 @NgImportReference(value = "signal", reference = "@angular/core")
@@ -221,8 +225,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         githubBtn.addClass("pseudo-product");
         githubBtn.addClass("product-github");
         githubBtn.setID("product-github");
-        githubBtn.add(siteIcon("github").addAttribute("family", "brands")
-                                            .addAttribute("label", "GitHub"));
+        githubBtn.add(siteIcon("github").addAttribute("family", "brands").addAttribute("label", "GitHub"));
         secondary.add(githubBtn);
         WaTooltip<?> githubTip = new WaTooltip<>();
         githubTip.setForId("product-github");
@@ -236,7 +239,8 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         starBtn.addClass("pseudo-product");
         starBtn.addClass("product-star");
         starBtn.setID("product-star");
-        starBtn.add(siteIcon("star").addAttribute("family", "sharp-duotone").addAttribute("label", "Star this Repository"));
+        starBtn.add(
+                siteIcon("star").addAttribute("family", "sharp-duotone").addAttribute("label", "Star this Repository"));
         secondary.add(starBtn);
         WaTooltip<?> starTip = new WaTooltip<>();
         starTip.setForId("product-star");
@@ -250,7 +254,9 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         docsBtn.addClass("pseudo-product");
         docsBtn.addClass("product-docs");
         docsBtn.setID("product-docs");
-        docsBtn.add(siteIcon("brain-circuit").addAttribute("family", "sharp-duotone").addAttribute("label", "AI Skills Repository"));
+        docsBtn.add(siteIcon("brain-circuit")
+                .addAttribute("family", "sharp-duotone")
+                .addAttribute("label", "AI Skills Repository"));
         secondary.add(docsBtn);
         WaTooltip<?> docsTip = new WaTooltip<>();
         docsTip.setForId("product-docs");
@@ -264,8 +270,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         patreonBtn.addClass("pseudo-product");
         patreonBtn.addClass("product-patreon");
         patreonBtn.setID("product-patreon");
-        patreonBtn.add(siteIcon("patreon").addAttribute("family", "brands")
-                                              .addAttribute("label", "Patreon"));
+        patreonBtn.add(siteIcon("patreon").addAttribute("family", "brands").addAttribute("label", "Patreon"));
         secondary.add(patreonBtn);
         WaTooltip<?> patreonTip = new WaTooltip<>();
         patreonTip.setForId("product-patreon");
@@ -315,7 +320,6 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         menuTree.add(createNavigationLink("/support", "Resources & support", "life-ring"));
 
         // Support (external)
-
 
         menu.add(menuTree);
 
@@ -479,7 +483,6 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         drawerBuiltOn.add(drawerBuiltOnLinks);
         burgerMenuNavigation.add(drawerBuiltOn);
 
-
         page.getMain().setID("main-content");
         page.getMain().add(new RouterOutlet<>());
         var footer = new DivSimple<>();
@@ -505,10 +508,8 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         return navigation;
     }
 
-    private static Link<?> createNavigationLink(String path, String text, String icon)
-    {
-        if (!path.startsWith("/"))
-        {
+    private static Link<?> createNavigationLink(String path, String text, String icon) {
+        if (!path.startsWith("/")) {
             path = "/" + path;
         }
 
@@ -519,8 +520,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         link.addAttribute("routerLinkActive", "nav-active");
         link.addAttribute("ariaCurrentWhenActive", "page");
         link.setRenderTextBeforeChildren(false);
-        if (icon != null)
-        {
+        if (icon != null) {
             WaIcon<?> waIcon = siteIcon(icon);
             waIcon.setFamily("sharp-duotone");
             link.add(waIcon);
@@ -531,10 +531,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
 
     @Override
     public List<String> host() {
-        return List.of("{\n" +
-                "    '[style.width]': '\"100%\"',\n" +
-                "    '[style.height]': '\"100%\"',\n" +
-                " }");
+        return List.of("{\n" + "    '[style.width]': '\"100%\"',\n" + "    '[style.height]': '\"100%\"',\n" + " }");
     }
 
     @Override
@@ -552,10 +549,9 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         f.add("darkMode = signal(true);");
         f.add("asideActive = signal(false);");
 
-        f.add("private asideRoutes: Record<string, string> = {\n" +
-                "    'getting-started': 'getting-started',\n" +
-                "    'query-guide': 'query-guide'\n" +
-                "};");
+        f.add("private asideRoutes: Record<string, string> = {\n" + "    'getting-started': 'getting-started',\n"
+                + "    'query-guide': 'query-guide'\n"
+                + "};");
         return f;
     }
 
@@ -568,18 +564,16 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
                     if (shell && shell.view === 'mobile') shell.hideNavigation();
                 }
                 """);
-        m.add("toggleDarkMode() {\n" +
-                "    const isDark = !this.darkMode();\n" +
-                "    this.darkMode.set(isDark);\n" +
-                "    this.document.body.classList.toggle('wa-dark', isDark);\n" +
-                "    localStorage.setItem('entityassist-theme', isDark ? 'dark' : 'light');\n" +
-                "}");
+        m.add("toggleDarkMode() {\n" + "    const isDark = !this.darkMode();\n"
+                + "    this.darkMode.set(isDark);\n"
+                + "    this.document.body.classList.toggle('wa-dark', isDark);\n"
+                + "    localStorage.setItem('entityassist-theme', isDark ? 'dark' : 'light');\n"
+                + "}");
 
-        m.add("onBuildToolChange(event: any) {\n" +
-                "    const value = event.target.checked;\n" +
-                "    this.app.useGradle.set(value);\n" +
-                "    localStorage.setItem('entityassist-build-tool', value ? 'gradle' : 'maven');\n" +
-                "}");
+        m.add("onBuildToolChange(event: any) {\n" + "    const value = event.target.checked;\n"
+                + "    this.app.useGradle.set(value);\n"
+                + "    localStorage.setItem('entityassist-build-tool', value ? 'gradle' : 'maven');\n"
+                + "}");
         return m;
     }
 
@@ -587,47 +581,46 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
     public List<String> onInit() {
         var init = new ArrayList<>(INgComponent.super.onInit());
         init.add("registerLocaleData(localeEnZa, 'en-ZA')");
-        init.add("const savedTheme = localStorage.getItem('entityassist-theme');\n" +
-                "const prefersDark = savedTheme ? savedTheme === 'dark' : true;\n" +
-                "this.darkMode.set(prefersDark);\n" +
-                "this.document.body.classList.toggle('wa-dark', prefersDark);");
-        init.add("const savedBuildTool = localStorage.getItem('entityassist-build-tool');\n" +
-                "if (savedBuildTool) {\n" +
-                "    this.app.useGradle.set(savedBuildTool === 'gradle');\n" +
-                "}");
-        init.add("this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe((e: any) => {\n" +
-                "    if (this._asideNavigating) return;\n" +
-                "    const navEnd = e as NavigationEnd;\n" +
-                "    const parsedUrl = this.router.parseUrl(navEnd.urlAfterRedirects);\n" +
-                "    const primarySegments = parsedUrl.root.children['primary']?.segments || [];\n" +
-                "    const primaryPath = primarySegments.map((s: any) => s.path).join('/');\n" +
-                "    if (primaryPath !== this.currentPrimaryPath) {\n" +
-                "        this.currentPrimaryPath = primaryPath;\n" +
-                "        this.document.defaultView?.requestAnimationFrame(() => this.document.defaultView?.scrollTo(0, 0));\n" +
-                "    }\n" +
-                "    const asidePath = this.asideRoutes[primaryPath];\n" +
-                "    this.asideActive.set(!!asidePath);\n" +
-                "    const currentAside = parsedUrl.root.children['aside'];\n" +
-                "    const currentAsidePath = currentAside?.segments?.map((s: any) => s.path).join('/') || null;\n" +
-                "    \n" +
-                "    if (asidePath && currentAsidePath !== asidePath) {\n" +
-                "        this._asideNavigating = true;\n" +
-                "        const asideSegments = asidePath.split('/');\n" +
-                "        const tree = this.router.createUrlTree([{outlets: {aside: asideSegments}}], {relativeTo: null as any});\n" +
-                "        tree.root.children['primary'] = parsedUrl.root.children['primary'];\n" +
-                "        tree.queryParams = parsedUrl.queryParams;\n" +
-                "        tree.fragment = parsedUrl.fragment;\n" +
-                "        this.router.navigateByUrl(tree, {replaceUrl: true})\n" +
-                "            .then(() => this._asideNavigating = false)\n" +
-                "            .catch(() => this._asideNavigating = false);\n" +
-                "    } else if (!asidePath && currentAside) {\n" +
-                "        this._asideNavigating = true;\n" +
-                "        delete parsedUrl.root.children['aside'];\n" +
-                "        this.router.navigateByUrl(parsedUrl, {replaceUrl: true})\n" +
-                "            .then(() => this._asideNavigating = false)\n" +
-                "            .catch(() => this._asideNavigating = false);\n" +
-                "    }\n" +
-                "});");
+        init.add("const savedTheme = localStorage.getItem('entityassist-theme');\n"
+                + "const prefersDark = savedTheme ? savedTheme === 'dark' : true;\n"
+                + "this.darkMode.set(prefersDark);\n"
+                + "this.document.body.classList.toggle('wa-dark', prefersDark);");
+        init.add("const savedBuildTool = localStorage.getItem('entityassist-build-tool');\n" + "if (savedBuildTool) {\n"
+                + "    this.app.useGradle.set(savedBuildTool === 'gradle');\n"
+                + "}");
+        init.add("this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe((e: any) => {\n"
+                + "    if (this._asideNavigating) return;\n"
+                + "    const navEnd = e as NavigationEnd;\n"
+                + "    const parsedUrl = this.router.parseUrl(navEnd.urlAfterRedirects);\n"
+                + "    const primarySegments = parsedUrl.root.children['primary']?.segments || [];\n"
+                + "    const primaryPath = primarySegments.map((s: any) => s.path).join('/');\n"
+                + "    if (primaryPath !== this.currentPrimaryPath) {\n"
+                + "        this.currentPrimaryPath = primaryPath;\n"
+                + "        this.document.defaultView?.requestAnimationFrame(() => this.document.defaultView?.scrollTo(0, 0));\n"
+                + "    }\n"
+                + "    const asidePath = this.asideRoutes[primaryPath];\n"
+                + "    this.asideActive.set(!!asidePath);\n"
+                + "    const currentAside = parsedUrl.root.children['aside'];\n"
+                + "    const currentAsidePath = currentAside?.segments?.map((s: any) => s.path).join('/') || null;\n"
+                + "    \n"
+                + "    if (asidePath && currentAsidePath !== asidePath) {\n"
+                + "        this._asideNavigating = true;\n"
+                + "        const asideSegments = asidePath.split('/');\n"
+                + "        const tree = this.router.createUrlTree([{outlets: {aside: asideSegments}}], {relativeTo: null as any});\n"
+                + "        tree.root.children['primary'] = parsedUrl.root.children['primary'];\n"
+                + "        tree.queryParams = parsedUrl.queryParams;\n"
+                + "        tree.fragment = parsedUrl.fragment;\n"
+                + "        this.router.navigateByUrl(tree, {replaceUrl: true})\n"
+                + "            .then(() => this._asideNavigating = false)\n"
+                + "            .catch(() => this._asideNavigating = false);\n"
+                + "    } else if (!asidePath && currentAside) {\n"
+                + "        this._asideNavigating = true;\n"
+                + "        delete parsedUrl.root.children['aside'];\n"
+                + "        this.router.navigateByUrl(parsedUrl, {replaceUrl: true})\n"
+                + "            .then(() => this._asideNavigating = false)\n"
+                + "            .catch(() => this._asideNavigating = false);\n"
+                + "    }\n"
+                + "});");
         return init;
     }
 }

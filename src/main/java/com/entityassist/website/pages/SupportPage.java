@@ -25,6 +25,9 @@ public class SupportPage extends WebsitePage<SupportPage> {
         links.add(external(
                 "Apache 2.0 license", "https://github.com/Entity-Assist/EntityAssistReactive/blob/master/LICENSE"));
         source.add(links);
+        section("browser-clients", "Guiced 2.7.0-SNAPSHOT browser clients",
+                "A browser can exchange typed JSON with the JVM service. The service runs Entity Assist queries and owns the Hibernate Reactive session, database connection and transaction. Compile the published query examples with mvn -f examples/pom.xml compile. To execute them, configure the database and mapped schema in the service.")
+                .add(external("Browser fixture and runtime boundaries", "https://github.com/GuicedEE/guicedee-wasi-experiment/blob/7358a2e2644aca284162d7d89b14cf6ad49c8cf0/browser/README.md"));
         section(
                         "help",
                         "Report an issue",

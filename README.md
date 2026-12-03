@@ -22,7 +22,7 @@ The library source currently declares `com.entityassist:entity-assist-reactive:2
 
 The website imports `guiced.net:bom:2.7.0-SNAPSHOT`. Make the Guiced, JWebMP, and Entity Assist snapshots available locally or through their snapshot repositories before building.
 
-Prerequisites: JDK 25 toolchain, Maven 4 with the workspace's Guiced/JWebMP artifacts available, Node/npm compatible with Angular 21, and Docker. WebAwesome uses the reference sites' shared kit. Product/navigation SVGs are bundled locally. The kit may still request its own fallback menu icon from Font Awesome; the local preview observed a 403 for that unused fallback. Browser checks report external asset failures separately from application errors.
+Prerequisites: JDK 25 toolchain, Maven 4 with the workspace's Guiced/JWebMP artifacts available, Node/npm compatible with Angular 22, and Docker. WebAwesome uses the reference sites' shared kit. Product/navigation SVGs are bundled locally. The kit may still request its own fallback menu icon from Font Awesome; the local preview observed a 403 for that unused fallback. Browser checks report external asset failures separately from application errors.
 
 From `C:/Java/DevSuite`:
 

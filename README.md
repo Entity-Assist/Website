@@ -18,6 +18,10 @@ The example check verifies Java signatures and annotation processing. It does no
 
 The library source currently declares `com.entityassist:entity-assist-reactive:2.0.1-SNAPSHOT`; the website/image version is independently `3.0.0-SNAPSHOT`. Snapshot examples require that library to be installed locally, or an appropriately configured snapshot repository. Use Maven Central to verify published library versions.
 
+## Native persistence verification
+
+On Linux x86-64, the Entity Assist Reactive 2.0.1-SNAPSHOT fixture passed with Guiced 2.7.0-SNAPSHOT, Maven 4 and GraalVM CE JDK 25.0.5.1. The JVM and native launches round-tripped a leap-day date and verified a criteria query against rows inserted in a disposable PostgreSQL database. The native build produces the standalone `target/entityassist` executable. The Guiced packaging guide covers linked JVM applications. [Native fixture and PostgreSQL setup](https://github.com/Entity-Assist/EntityAssistNative/blob/dae3baadaf705d621c1c40597849367391fa2644/README.md) · [Frozen verification report](https://github.com/GuicedEE/DevelopmentSuite/blob/d7025e45601470705507d9ff9c6e93ea861c210a/docs/native-image/verification/cross-product.json) · [Guiced jlink packaging](https://github.com/GuicedEE/DevelopmentSuite/blob/19e8c82b88f4b1e1ec654e213c666a918fc95710/docs/native-image/jlink-packaging.md)
+
 ## Build and preview
 
 The website imports `guiced.net:bom:2.7.0-SNAPSHOT`. Make the Guiced, JWebMP, and Entity Assist snapshots available locally or through their snapshot repositories before building.
@@ -28,7 +32,7 @@ From `C:/Java/DevSuite`:
 
 ```powershell
 # If the current library snapshot is not already installed:
-mvn -f EntityAssist/pom.xml -DskipTests install
+mvn -f EntityAssist/EntityAssist/pom.xml -DskipTests install
 
 # Compile guide examples, generate Angular, build production assets and nginx image:
 ./build-entityassist-website.ps1

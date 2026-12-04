@@ -20,8 +20,8 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> {
         var dependency = section(
                 "dependency",
                 "2. Add the dependency",
-                "This example uses the version in the local EntityAssist/pom.xml: 2.0.1-SNAPSHOT. Install that source locally first, or replace the version with a published release verified on Maven Central. The website version is independent.");
-        dependency.add(code("shell", "mvn -f EntityAssist/pom.xml -DskipTests install"));
+                "This example uses Entity Assist Reactive 2.0.1-SNAPSHOT. Install the library from DevelopmentSuite first, or use a published version from Maven Central.");
+        dependency.add(code("shell", "mvn -f EntityAssist/EntityAssist/pom.xml -DskipTests install"));
         var maven = new NgIf("!app.useGradle()");
         maven.add(code("xml", """
                 <dependency>
@@ -43,7 +43,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> {
                 """));
         dependency.add(gradle);
         dependency.add(bodyText(
-                "Use the Maven / Gradle switch in the header to change this example. For a published release, prefer mavenCentral without mavenLocal. Keep the Guiced BOM aligned with your application; the current source parent uses 2.2.2.",
+                "Use the Maven / Gradle switch in the header to change this example. For a published release, use Maven Central. The verified Entity Assist Reactive 2.0.1-SNAPSHOT source uses Guiced 2.7.0-SNAPSHOT.",
                 "s"));
         section(
                         "entity",
@@ -96,5 +96,28 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> {
                 .add(external(
                         "Source examples and integration tests",
                         "https://github.com/Entity-Assist/EntityAssistReactive/tree/master/src/test"));
+
+        var nativeVerification = section(
+                "native-persistence",
+                "Verify native persistence on Linux",
+                "The Entity Assist Reactive 2.0.1-SNAPSHOT fixture passed on JVM and Linux x86-64 native with Guiced 2.7.0-SNAPSHOT. Use Maven 4, GraalVM CE JDK 25.0.5.1 and a C compiler from the pinned DevelopmentSuite checkout.");
+        nativeVerification.add(code("shell", """
+                mvn -f EntityAssist/EntityAssist/pom.xml -DskipTests install
+                mvn -f EntityAssist/native-image/pom.xml -Pnative clean package
+                EntityAssist/native-image/target/entityassist 2024-02-29
+                EntityAssist/native-image/target/entityassist --postgres
+                """));
+        nativeVerification.add(bodyText(
+                "Before running --postgres, set EA_POSTGRES_URL, EA_POSTGRES_USER and EA_POSTGRES_PASSWORD for a disposable PostgreSQL database that allows temporary tables. The fixture checks the leap-day converter and uses Hibernate Reactive to insert two rows and select the expected row through the Entity Assist criteria builder. The table is removed when the transaction commits.",
+                "m"));
+        nativeVerification.add(external(
+                "Native fixture instructions",
+                "https://github.com/Entity-Assist/EntityAssistNative/blob/dae3baadaf705d621c1c40597849367391fa2644/README.md"));
+        nativeVerification.add(external(
+                "Frozen verification report",
+                "https://github.com/GuicedEE/DevelopmentSuite/blob/d7025e45601470705507d9ff9c6e93ea861c210a/docs/native-image/verification/cross-product.json"));
+        nativeVerification.add(external(
+                "Guiced jlink packaging",
+                "https://github.com/GuicedEE/DevelopmentSuite/blob/19e8c82b88f4b1e1ec654e213c666a918fc95710/docs/native-image/jlink-packaging.md"));
     }
 }

@@ -12,6 +12,7 @@ import com.jwebmp.core.base.angular.components.NgIf;
 import com.jwebmp.core.base.angular.services.RouterOutlet;
 import com.jwebmp.core.base.html.DivSimple;
 import com.jwebmp.core.base.html.Link;
+import com.jwebmp.core.base.html.Span;
 import com.jwebmp.plugins.markdown.Markdown;
 import com.jwebmp.webawesome.components.PageSize;
 import com.jwebmp.webawesome.components.Variant;
@@ -20,6 +21,7 @@ import com.jwebmp.webawesome.components.badge.WaBadge;
 import com.jwebmp.webawesome.components.button.Appearance;
 import com.jwebmp.webawesome.components.button.WaButton;
 import com.jwebmp.webawesome.components.icon.WaIcon;
+import com.jwebmp.webawesome.components.image.WaImage;
 import com.jwebmp.webawesome.components.page.WaPage;
 import com.jwebmp.webawesome.components.popover.WaPopover;
 import com.jwebmp.webawesome.components.popover.WaPopoverPlacements;
@@ -77,7 +79,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         nav.setTag("nav");
         nav.addClass("nav-products");
         nav.addClass("nav-products-full");
-        nav.addAttribute("aria-label", "DevSuite Products");
+        nav.addAttribute("aria-label", "DevSuite projects");
 
         DivSimple<?> primary = new DivSimple<>();
         primary.addClass("nav-products-primary");
@@ -87,100 +89,12 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         DivSimple<?> cluster = new DivSimple<>();
         cluster.addClass("wa-cluster");
         cluster.addClass("wa-align-items-stretch");
-        cluster.addClass("wa-gap-0");
+        cluster.addClass("wa-gap-xs");
 
-        // Guiced
-        WaButton<?> guicedeeBtn = new WaButton<>();
-        guicedeeBtn.setAppearance(Appearance.Plain);
-        guicedeeBtn.setVariant(Variant.Brand);
-        guicedeeBtn.setAsLink("https://guicedee.com", "guicedee", null);
-        guicedeeBtn.addClass("product");
-        guicedeeBtn.addClass("product-guicedee");
-        guicedeeBtn.setID("product-guicedee");
-        guicedeeBtn.setSize(com.jwebmp.webawesome.components.Size.Small);
-        var guicedeeLogo = siteIcon("guicedee-logo");
-        guicedeeLogo.addClass("fak");
-        guicedeeLogo.addClass("fa-guicedee-logo");
-        guicedeeLogo.addClass("logo-icon");
-        guicedeeLogo.addClass("logo-guicedee");
-        guicedeeLogo.addAttribute("label", "Guiced");
-        guicedeeBtn.add(guicedeeLogo);
-        guicedeeBtn.setText("Guiced");
-        guicedeeBtn.setRenderTextBeforeChildren(false);
-        cluster.add(guicedeeBtn);
-        WaTooltip<?> guicedeeTip = new WaTooltip<>();
-        guicedeeTip.setForId("product-guicedee");
-        guicedeeTip.setText("Guiced");
-        cluster.add(guicedeeTip);
-
-        // JWebMP
-        WaButton<?> jwebmpBtn = new WaButton<>();
-        jwebmpBtn.setAppearance(Appearance.Plain);
-        jwebmpBtn.setVariant(Variant.Brand);
-        jwebmpBtn.setAsLink("https://jwebmp.com", "jwebmp", null);
-        jwebmpBtn.addClass("product");
-        jwebmpBtn.addClass("product-jwebmp");
-        jwebmpBtn.setID("product-jwebmp");
-        jwebmpBtn.setSize(com.jwebmp.webawesome.components.Size.Small);
-        var jwebmpLogo = siteIcon("jwebmp-logo");
-        jwebmpLogo.addClass("fak");
-        jwebmpLogo.addClass("fa-jwebmp-logo-green");
-        jwebmpLogo.addClass("logo-icon");
-        jwebmpLogo.addClass("logo-jwebmp");
-        jwebmpLogo.addAttribute("label", "JWebMP");
-        jwebmpBtn.add(jwebmpLogo);
-        jwebmpBtn.setText("JWebMP");
-        jwebmpBtn.setRenderTextBeforeChildren(false);
-        cluster.add(jwebmpBtn);
-        WaTooltip<?> jwebmpTip = new WaTooltip<>();
-        jwebmpTip.setForId("product-jwebmp");
-        jwebmpTip.setText("JWebMP");
-        cluster.add(jwebmpTip);
-
-        // Entity Assist  active product
-        WaButton<?> entityBtn = new WaButton<>();
-        entityBtn.setAppearance(Appearance.Plain);
-        entityBtn.setVariant(Variant.Brand);
-        entityBtn.addAttribute("routerLink", "/home");
-        entityBtn.addClass("product");
-        entityBtn.addClass("product-entity-assist");
-        entityBtn.addClass("product-active");
-        entityBtn.setID("product-entity-assist");
-        entityBtn.setSize(com.jwebmp.webawesome.components.Size.Small);
-        var entityLogo = siteIcon("entityassist-logo");
-        entityLogo.addClass("fak");
-        entityLogo.addClass("fa-entityassist-logo");
-        entityLogo.addClass("logo-icon");
-        entityLogo.addClass("logo-entity-assist");
-        entityLogo.addAttribute("label", "Entity Assist");
-        entityBtn.add(entityLogo);
-        entityBtn.setText("Entity Assist");
-        entityBtn.setRenderTextBeforeChildren(false);
-        cluster.add(entityBtn);
-
-        // Activity Master
-        WaButton<?> activityBtn = new WaButton<>();
-        activityBtn.setAppearance(Appearance.Plain);
-        activityBtn.setVariant(Variant.Brand);
-        activityBtn.setAsLink("https://activity-master.com/", "activitymaster", null);
-        activityBtn.addClass("product");
-        activityBtn.addClass("product-activity-master");
-        activityBtn.setID("product-activity-master");
-        activityBtn.setSize(com.jwebmp.webawesome.components.Size.Small);
-        var activityLogo = siteIcon("activitymaster-logo");
-        activityLogo.addClass("fak");
-        activityLogo.addClass("fa-activitymaster-logo");
-        activityLogo.addClass("logo-icon");
-        activityLogo.addClass("logo-activity-master");
-        activityLogo.addAttribute("label", "Activity Master");
-        activityBtn.add(activityLogo);
-        activityBtn.setText("Activity Master");
-        activityBtn.setRenderTextBeforeChildren(false);
-        cluster.add(activityBtn);
-        WaTooltip<?> activityTip = new WaTooltip<>();
-        activityTip.setForId("product-activity-master");
-        activityTip.setText("Activity Master");
-        cluster.add(activityTip);
+        cluster.add(projectLink("entity-assist", "Entity Assist", "entityassist-project-logo.svg", null));
+        cluster.add(projectLink("guicedee", "Guiced", "guicedee-logo.svg", "https://guicedee.com/"));
+        cluster.add(projectLink("jwebmp", "JWebMP", "jwebmp-logo-green-full.svg", "https://jwebmp.com/"));
+        cluster.add(projectLink("activity-master", "Activity Master", "activitymaster-logo.svg", "https://activity-master.com/"));
 
         primary.add(cluster);
 
@@ -492,6 +406,30 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         page.getAside().add(new RouterOutlet<>("aside"));
 
         add(page);
+    }
+
+    private static Link<?> projectLink(String project, String name, String logo, String url) {
+        Link<?> link = new Link<>();
+        link.setTag("a");
+        link.setID("product-" + project);
+        link.addClass("product");
+        link.addClass("product-" + project);
+        if (url == null) {
+            link.addClass("product-active");
+            link.addAttribute("routerLink", "/home");
+            link.addAttribute("aria-current", "true");
+        } else {
+            link.addAttribute("href", url);
+            link.addAttribute("target", project.replace("-", ""));
+        }
+        WaImage<?> icon = new WaImage<>("/" + logo + "?v=project-links", "");
+        icon.addClass("product-logo");
+        link.add(icon);
+        Span<?, ?, ?> label = new Span<>();
+        label.addClass("product-label");
+        label.setText(name);
+        link.add(label);
+        return link;
     }
 
     private static WaIcon<?> siteIcon(String name) {

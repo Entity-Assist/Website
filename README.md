@@ -100,3 +100,9 @@ The first deployment creates `entityassist-website` beside the existing sites an
 Custom-domain DNS and certificates are a separate step: add `entityassist.com` / `www.entityassist.com` DNS records using Azure's domain validation values, then bind managed certificates to this app in the shared environment. The deployment script does not change DNS or existing websites. No secrets belong in this repository.
 
 For rollback, deploy the previous published image digest with the same script. Existing domain bindings and application configuration are retained when updating an existing app.
+
+## Web Awesome build assets
+
+Before generating Angular, place the licensed Web Awesome Pro 3.15.0 `dist-cdn` browser files in
+`src/main/resources/src/assets/webawesome/`. The directory must contain `webawesome.loader.js`
+and `styles/webawesome.css`. Angular copies the bundle to `/webawesome/` in the published site.

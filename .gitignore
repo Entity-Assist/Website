@@ -3,3 +3,6 @@ examples/target/
 *.log
 logs/
 node_modules/
+
+# Licensed browser assets supplied at build time
+/src/main/resources/src/assets/webawesome/

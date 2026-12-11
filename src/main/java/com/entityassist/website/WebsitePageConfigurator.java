@@ -11,7 +11,6 @@ import com.jwebmp.core.base.references.CSSReference;
 import com.jwebmp.core.services.IPage;
 import com.jwebmp.core.services.IPageConfigurator;
 import com.jwebmp.plugins.fontawesome5pro.FontAwesome5ProPageConfigurator;
-import com.jwebmp.webawesome.components.WebAwesomePageConfigurator;
 
 @TsDependency(value = "katex", version = "^0.16.0", overrides = true)
 @NgStyleSheet(value = "public/base.css", name = "EntityAssistBase", sortOrder = 200)
@@ -44,8 +43,6 @@ public class WebsitePageConfigurator
     }
 
     private IPage<?> configureOptions(IPage<?> page) {
-        WebAwesomePageConfigurator.setWaKitCode("6ea54e8336d3409b");
-        WebAwesomePageConfigurator.setBasePath("https://ka-p.webawesome.com/kit/6ea54e8336d3409b/webawesome@3.13.0/");
         FontAwesome5ProPageConfigurator.setKitCode("");
         Page<?> p = (Page<?>) page;
         p.getOptions()

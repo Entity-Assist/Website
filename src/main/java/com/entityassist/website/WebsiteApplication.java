@@ -2,6 +2,7 @@ package com.entityassist.website;
 
 import com.jwebmp.core.base.angular.client.annotations.angular.NgApp;
 import com.jwebmp.core.base.angular.services.NGApplication;
+import com.jwebmp.core.base.html.Link;
 import com.jwebmp.core.base.angular.client.annotations.typescript.TsDependency;
 import com.jwebmp.plugins.fontawesome5pro.FontAwesome5ProPageConfigurator;
 import com.jwebmp.webawesome.components.WebAwesomePageConfigurator;
@@ -10,12 +11,13 @@ import com.jwebmp.webawesome.components.WebAwesomePageConfigurator;
 @NgApp(value = "ea-website", bootComponent = WebsiteBoot.class)
 public class WebsiteApplication extends NGApplication<WebsiteApplication> {
     public WebsiteApplication() {
+        WebAwesomePageConfigurator.setBasePath("/webawesome/");
+        addAttribute("data-webawesome", "/webawesome/");
+        getHead().add(new Link<>()
+                .setTag("link")
+                .addAttribute("rel", "stylesheet")
+                .addAttribute("href", "/webawesome/styles/webawesome.css"));
         getOptions().setTitle("Entity Assist | Fluent Reactive Persistence for Java");
-
-        // I set them for you -- these come from web awesome and font awesome
-        // which I opened in the browser
-        WebAwesomePageConfigurator.setWaKitCode("6ea54e8336d3409b");
-        WebAwesomePageConfigurator.setBasePath("https://ka-p.webawesome.com/kit/6ea54e8336d3409b/webawesome@3.13.0/");
         FontAwesome5ProPageConfigurator.setKitCode("");
     }
 }

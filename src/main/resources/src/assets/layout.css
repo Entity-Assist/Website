@@ -1,3 +1,22 @@
+@layer wa-theme-overrides {
+    /* Use Entity Assist's existing action and accent blues for Web Awesome controls. */
+    :root {
+        --wa-color-brand-05: color-mix(in oklab, #195a9c 30%, black);
+        --wa-color-brand-10: color-mix(in oklab, #195a9c 45%, black);
+        --wa-color-brand-20: color-mix(in oklab, #195a9c 65%, black);
+        --wa-color-brand-30: color-mix(in oklab, #195a9c 85%, black);
+        --wa-color-brand-40: #195a9c;
+        --wa-color-brand-50: #246bb2;
+        --wa-color-brand-60: #418fde;
+        --wa-color-brand-70: #8bc5ff;
+        --wa-color-brand-80: color-mix(in oklab, #8bc5ff 70%, white);
+        --wa-color-brand-90: color-mix(in oklab, #8bc5ff 40%, white);
+        --wa-color-brand-95: color-mix(in oklab, #8bc5ff 20%, white);
+        --wa-color-brand: var(--wa-color-brand-50);
+        --wa-color-brand-on: white;
+    }
+}
+
 @layer wa-utils {
     :root {
         /* max-width for fixed width app-based pages
@@ -19,9 +38,7 @@
         --brand-jwebmp-green: #10b981;
         --brand-entity-assist-blue: #418fde;
         --brand-activity-master-purple: #7c3aed;
-        --brand-guicedee-pink: var(--wa-color-brand);
-
-        --wa-color-brand: var(--brand-entity-assist-blue);
+        --brand-guicedee-pink: #ff66c4;
 
         /* Product nav/drawer fill-quiet (light); .wa-dark overrides for dark */
         --nav-products-fill-quiet-jwebmp: color-mix(in oklab, var(--brand-jwebmp-green), white 55%);

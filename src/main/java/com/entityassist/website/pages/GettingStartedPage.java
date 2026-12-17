@@ -43,7 +43,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> {
                 """));
         dependency.add(gradle);
         dependency.add(bodyText(
-                "Use the Maven / Gradle switch in the header to change this example. For a published release, use Maven Central. The verified Entity Assist Reactive 2.0.1-SNAPSHOT source uses Guiced 2.7.0-SNAPSHOT.",
+                "Use the Maven / Gradle switch in the header to change this example. For a published release, use Maven Central. The verified Entity Assist Reactive 2.0.1-SNAPSHOT source uses Guiced 2.7.0.",
                 "s"));
         section(
                         "entity",
@@ -100,7 +100,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> {
         var nativeVerification = section(
                 "native-persistence",
                 "Verify native persistence on Linux",
-                "The Entity Assist Reactive 2.0.1-SNAPSHOT fixture passed on JVM and Linux x86-64 native with Guiced 2.7.0-SNAPSHOT. Use Maven 4, GraalVM CE JDK 25.0.5.1 and a C compiler from the pinned DevelopmentSuite checkout.");
+                "The Entity Assist Reactive 2.0.1-SNAPSHOT fixture passed on JVM and Linux x86-64 native with Guiced 2.7.0. Use Maven 4, GraalVM CE JDK 25.0.5.1 and a C compiler from the pinned DevelopmentSuite checkout.");
         nativeVerification.add(code("shell", """
                 mvn -f EntityAssist/EntityAssist/pom.xml -DskipTests install
                 mvn -f EntityAssist/native-image/pom.xml -Pnative clean package

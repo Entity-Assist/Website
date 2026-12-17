@@ -20,11 +20,11 @@ The library source currently declares `com.entityassist:entity-assist-reactive:2
 
 ## Native persistence verification
 
-On Linux x86-64, the Entity Assist Reactive 2.0.1-SNAPSHOT fixture passed with Guiced 2.7.0-SNAPSHOT, Maven 4 and GraalVM CE JDK 25.0.5.1. The JVM and native launches round-tripped a leap-day date and verified a criteria query against rows inserted in a disposable PostgreSQL database. The native build produces the standalone `target/entityassist` executable. The Guiced packaging guide covers linked JVM applications. [Native fixture and PostgreSQL setup](https://github.com/Entity-Assist/EntityAssistNative/blob/dae3baadaf705d621c1c40597849367391fa2644/README.md) · [Frozen verification report](https://github.com/GuicedEE/DevelopmentSuite/blob/d7025e45601470705507d9ff9c6e93ea861c210a/docs/native-image/verification/cross-product.json) · [Guiced jlink packaging](https://github.com/GuicedEE/DevelopmentSuite/blob/19e8c82b88f4b1e1ec654e213c666a918fc95710/docs/native-image/jlink-packaging.md)
+On Linux x86-64, the Entity Assist Reactive 2.0.1-SNAPSHOT fixture passed with Guiced 2.7.0, Maven 4 and GraalVM CE JDK 25.0.5.1. The JVM and native launches round-tripped a leap-day date and verified a criteria query against rows inserted in a disposable PostgreSQL database. The native build produces the standalone `target/entityassist` executable. The Guiced packaging guide covers linked JVM applications. [Native fixture and PostgreSQL setup](https://github.com/Entity-Assist/EntityAssistNative/blob/dae3baadaf705d621c1c40597849367391fa2644/README.md) · [Frozen verification report](https://github.com/GuicedEE/DevelopmentSuite/blob/d7025e45601470705507d9ff9c6e93ea861c210a/docs/native-image/verification/cross-product.json) · [Guiced jlink packaging](https://github.com/GuicedEE/DevelopmentSuite/blob/19e8c82b88f4b1e1ec654e213c666a918fc95710/docs/native-image/jlink-packaging.md)
 
 ## Build and preview
 
-The website imports `guiced.net:bom:2.7.0-SNAPSHOT`. Make the Guiced, JWebMP, and Entity Assist snapshots available locally or through their snapshot repositories before building.
+The website imports `com.guicedee:bom:2.7.0`. Make the Guiced, JWebMP, and Entity Assist snapshots available locally or through their snapshot repositories before building.
 
 Prerequisites: JDK 25 toolchain, Maven 4 with the workspace's Guiced/JWebMP artifacts available, Node/npm compatible with Angular 22, and Docker. WebAwesome uses the reference sites' shared kit. Product/navigation SVGs are bundled locally. The kit may still request its own fallback menu icon from Font Awesome; the local preview observed a 403 for that unused fallback. Browser checks report external asset failures separately from application errors.
 

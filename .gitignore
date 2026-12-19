@@ -4,5 +4,5 @@ examples/target/
 logs/
 node_modules/
 
-# Licensed browser assets supplied at build time
+# Keep legacy licensed Web Awesome bundles out of source control
 /src/main/resources/src/assets/webawesome/

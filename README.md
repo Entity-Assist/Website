@@ -26,7 +26,7 @@ On Linux x86-64, the Entity Assist Reactive 2.0.1-SNAPSHOT fixture passed with G
 
 The website imports `com.guicedee:bom:2.7.0`. Make the Guiced, JWebMP, and Entity Assist snapshots available locally or through their snapshot repositories before building.
 
-Prerequisites: JDK 25 toolchain, Maven 4 with the workspace's Guiced/JWebMP artifacts available, Node/npm compatible with Angular 22, and Docker. WebAwesome uses the reference sites' shared kit. Product/navigation SVGs are bundled locally. The kit may still request its own fallback menu icon from Font Awesome; the local preview observed a 403 for that unused fallback. Browser checks report external asset failures separately from application errors.
+Prerequisites: JDK 25 toolchain, Maven 4 with the workspace's Guiced/JWebMP artifacts available, Node/npm compatible with Angular 22, and Docker. WebAwesome uses the reference sites' shared kit. Product/navigation SVGs are bundled locally.
 
 From `C:/Java/DevSuite`:
 
@@ -101,8 +101,8 @@ Custom-domain DNS and certificates are a separate step: add `entityassist.com` /
 
 For rollback, deploy the previous published image digest with the same script. Existing domain bindings and application configuration are retained when updating an existing app.
 
-## Web Awesome build assets
+## Hosted Web Awesome
 
-Before generating Angular, place the licensed Web Awesome Pro 3.15.0 `dist-cdn` browser files in
-`src/main/resources/src/assets/webawesome/`. The directory must contain `webawesome.loader.js`
-and `styles/webawesome.css`. Angular copies the bundle to `/webawesome/` in the published site.
+`WebsiteApplication` selects the hosted Web Awesome kit. The browser needs access to
+the kit and its CDN. Keep the old `webawesome/` and `webawesome-icons/` directories
+out of the Angular assets when building from an older checkout.
